@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — Pre-Token Protocols Ranked by Implied Value</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">◉</div>
+    <div>
+      <h1>TOKEN LAUNCH RADAR</h1>
+      <p class="sub">Pre-token protocols, ranked by what their launch would be worth</p>
+    </div>
+  </div>
+  <div class="meta" id="metaLine">Loading snapshot…</div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="controls">
+  <input id="search" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+  <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select id="chainFilter" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <select id="tierFilter" aria-label="Filter by tier">
+    <option value="">All tiers</option>
+    <option value="A-watchlist">Watchlist (≥ $50M)</option>
+    <option value="A-below-floor">Below the floor</option>
+    <option value="S-extended-staking">Extended: staking</option>
+  </select>
+  <select id="sortBy" aria-label="Sort by">
+    <option value="implied">Implied value ↓</option>
+    <option value="tvl">TVL ↓</option>
+    <option value="growth">7d change ↓</option>
+    <option value="confidence">Confidence ↓</option>
+    <option value="name">Name A–Z</option>
+  </select>
+</section>
+
+<p class="count" id="countLine"></p>
+
+<main>
+  <div class="tableWrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th>
+          <th class="num">Implied value</th><th class="num">Multiple</th><th class="num">Conf.</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="emptyMsg" hidden>No protocols match this filter.</p>
+  </div>
+
+  <aside class="detail" id="detail" hidden>
+    <button class="close" id="closeDetail" aria-label="Close detail">×</button>
+    <div id="detailBody"></div>
+  </aside>
+</main>
+
+<footer>
+  <h2>How the radar works</h2>
+  <p>Implied value = TVL × the median market-cap/TVL of tokenized protocols in the same
+  category (sector group, then all tokenized protocols, when a category has fewer than five
+  priced peers), adjusted for 7-day TVL growth, years tracked with no token recorded, and
+  chain diversity. The board covers every protocol on the snapshot watchlist, plus clean
+  pre-token protocols below the $50M floor and standalone staking protocols as extended
+  coverage. A protocol is listed as pre-token when its DefiLlama record carries no token;
+  that is not proof it has none. Implied values are this entry's own claim, never a
+  prediction that a token will be issued or when.</p>
+  <p class="fine" id="fineLine"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
